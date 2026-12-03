@@ -100,7 +100,8 @@ fun AppNavHost(modifier: Modifier = Modifier) {
                 onAppClick = { appID -> viewModel.onShowcaseAppClicked(appID) },
                 collapseDescription = { viewModel.collapseDescription() },
                 onInstallClick = { viewModel.onInstallClick() },
-                onDeleteClick = { viewModel.showUnderDevelopmentMessage() }
+                onDeleteClick = { viewModel.showUnderDevelopmentMessage() },
+                onToggleWishlist = { viewModel.toggleWishlist() }
             )
         }
     }

@@ -20,6 +20,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
+import com.example.trainingproject.domain.appdetails.ObserveAppDetailsUseCase
+import com.example.trainingproject.domain.appdetails.ToggleWishlistUseCase
+import kotlinx.coroutines.flow.catch
 
 @HiltViewModel
 class AppDetailsViewModel @Inject constructor(
@@ -27,6 +30,8 @@ class AppDetailsViewModel @Inject constructor(
     private val getAppDetailsUseCase: GetAppDetailsUseCase,
     private val getSimilarAppsUseCase: GetSimilarAppsUseCase,
     private val getShowcaseAppsUseCase: GetShowcaseAppsUseCase,
+    private val observeAppDetailsUseCase: ObserveAppDetailsUseCase,
+    private val toggleWishlistUseCase: ToggleWishlistUseCase,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<AppDetailsState>(AppDetailsState.Loading)
@@ -41,6 +46,7 @@ class AppDetailsViewModel @Inject constructor(
     private val appId: String = checkNotNull(savedStateHandle["appId"])
 
     init {
+        observeAppDetails()
         getAppDetails()
     }
 
@@ -117,6 +123,34 @@ class AppDetailsViewModel @Inject constructor(
         }
     }
 
+    private fun observeAppDetails() {
+        viewModelScope.launch {
+            observeAppDetailsUseCase(appId)
+                .catch { error ->
+                    Log.e(
+                        "AppDetailsViewModel",
+                        "Failed to observe app details",
+                        error,
+                    )
+
+                    if (_state.value !is AppDetailsState.Content) {
+                        _state.value = AppDetailsState.Error
+                    }
+                }
+                .collect { appDetails ->
+                    _state.update { currentState ->
+                        if (currentState is AppDetailsState.Content) {
+                            currentState.copy(
+                                appDetails = appDetails,
+                            )
+                        } else {
+                            currentState
+                        }
+                    }
+                }
+        }
+    }
+
     fun getAppDetails() {
         loadingJob?.cancel()
         loadingJob = viewModelScope.launch {
@@ -141,6 +175,22 @@ class AppDetailsViewModel @Inject constructor(
             } catch (e: Exception) {
                 _state.value = AppDetailsState.Error
                 Log.e("AppDetailsViewModel", "Failed to load app details", e)
+            }
+        }
+    }
+
+    fun toggleWishlist() {
+        viewModelScope.launch {
+            try {
+                toggleWishlistUseCase(appId)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(
+                    "AppDetailsViewModel",
+                    "Failed to toggle wishlist",
+                    e,
+                )
             }
         }
     }

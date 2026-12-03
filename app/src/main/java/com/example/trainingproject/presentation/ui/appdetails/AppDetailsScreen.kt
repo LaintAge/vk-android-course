@@ -20,6 +20,7 @@ fun AppDetailsScreen(
     onInstallClick: () -> Unit,
     onDeleteClick: () -> Unit,
     getAppDetails: () -> Unit,
+    onToggleWishlist: () -> Unit,
 ) {
     Scaffold (
         modifier = modifier.fillMaxSize(),
@@ -55,6 +56,7 @@ fun AppDetailsScreen(
                     onSimilarAppDownloadClick = { showUnderDevelopmentMessage() },
                     onDeveloperClick = showUnderDevelopmentMessage,
                     onAppClick = onAppClick,
+                    onToggleWishlist = onToggleWishlist,
                     modifier = screenModifier
                 )
             }

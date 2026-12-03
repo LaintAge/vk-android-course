@@ -31,6 +31,7 @@ fun AppDetailsContent(
     onDeveloperClick: () -> Unit,
     onSimilarAppDownloadClick: (SimilarApp) -> Unit,
     onAppClick: (String) -> Unit,
+    onToggleWishlist: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val appDetails = content.appDetails
@@ -40,6 +41,8 @@ fun AppDetailsContent(
         AppToolbar(
             onBackClick = onBackClick,
             onShareClick = onShareClick,
+            onToggleWishlist = onToggleWishlist,
+            isInWishlist = appDetails.isInWishlist,
         )
         Spacer(Modifier.height(8.dp))
         AppDetailsHeader(
@@ -149,6 +152,7 @@ private fun Preview() {
             onDeveloperClick = {},
             onSimilarAppDownloadClick = {},
             onAppClick = {},
+            onToggleWishlist = {},
             modifier = Modifier.fillMaxSize(),
         )
     }

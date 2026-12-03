@@ -12,6 +12,8 @@
     <string name="delete">Удалить</string>
     <string name="cancel">Отменить</string>
     <string name="app_details_similar_apps">Вам может понравиться</string>
+    <string name="app_remove_favorite">Убрать из избранного</string>
+    <string name="app_add_in_favorite">Добавить в избранное</string>
 
     <string name="app_details_screenshots">Скриншоты</string>
     <string name="app_details_download">Скачать</string>
